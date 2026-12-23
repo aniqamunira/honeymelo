@@ -34,6 +34,7 @@ U.link=(t,attrs)=>'<button '+attrs+' style="font-size:14px;font-weight:600;color
 HM.head=(title,o)=>{o=o||{};return '<div style="display:flex;align-items:center;gap:12px">'+(o.noBack?'':U.back())+'<h1 style="margin:0;flex:1;font-size:26px;font-weight:700;letter-spacing:-.01em">'+esc(title)+'</h1>'+(o.right||'')+'</div>';};
 
 /* track list rows in the Collection style */
+HM.showImg=t=>{ const sh=t&&t.show&&HM.SHOWS.find(x=>x.id===t.show); return sh&&sh.img?'<img src="'+HM.esc(sh.img)+'" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':''; };
 HM.lists={}; HM.L=(k,ids)=>{HM.lists[k]=ids;return k;};
 const dur=t=>t.kind==='lofi'?'Live':HM.fmt(t.secs);
 HM.trackRow=(id,key,i,o)=>{
