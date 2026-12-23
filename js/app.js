@@ -150,7 +150,7 @@ const A=HM.act={
   copyProfile(){ copy('@'+(st().user?st().user.u:'you')+' on Honeymelo','Profile name copied'); },
   saveAccount(){ const n=$('#e-name').value.trim(), u=slug($('#e-user').value); if(!n||u.length<3){ toast('Add a name and a username of 3 or more characters'); return; } st().user=Object.assign({},st().user,{name:n,u}); HM.store.save(); R.back(); toast('Saved'); },
   tog(el){ const k=el.dataset.k; st().set[k]=!st().set[k]; HM.store.save(); if(k==='hideInstr') toast(st().set[k]?'Instrumental audio hidden in lists':'Instrumental audio shown'); if(k==='private') toast(st().set[k]?'Private listening on':'Private listening off'); if(sheetOpen()&&$('#tsPrev')){ HM.sheets.text(); } if(npOpen()) HM.renderNP(); if(!NOREDRAW.has(top().name)||top().name==='account') keepRender(); },
-  setTheme(el){ const v=el.dataset.v; st().theme.t=v==='auto'?'auto':+v; HM.store.save(); R.render(true); },
+  setTheme(el){ const v=el.dataset.v; st().theme.t=v==='auto'?'auto':+v; if(v==='auto') st().theme.pickedAuto=true; HM.store.save(); R.render(true); },
   setFx(el){ st().theme.fx=el.dataset.v; HM.store.save(); R.render(true); },
   themeGo(){ R.go('theme'); },
   langSheet(){ HM.sheets.lang(); },
