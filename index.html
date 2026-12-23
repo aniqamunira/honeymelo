@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Honeymelo</title>
+<meta name="claude:search" content="Honeymelo is a halal audio app: Qur'an recitation with ayah-by-ayah and page views, podcasts and lectures, nasheeds and generated halal lofi for study and focus. Mood playlists, a mix builder, six honey themes, and a library saved on your device.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <div id="bg"></div>
+  <main id="screen" aria-live="polite"></main>
+  <div id="backdrop" class="hide"></div>
+  <div id="mini" class="mini hide"></div>
+  <nav id="dock" class="dock hide" aria-label="Main">
+    <button data-a="tab" data-s="home" data-p="home" aria-label="Discover"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.200 5.800L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200z"/></svg><span>Discover</span></button>
+    <button data-a="tab" data-s="browse" data-p="browse" aria-label="Browse"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/></svg><span>Browse</span></button>
+    <button data-a="tab" data-s="lib" data-p="lib" aria-label="Library"><svg class="i" viewBox="0 0 24 24"><path d="M6 3.500h12a1.500 1.500 0 011.500 1.500v2.500A1.500 1.500 0 0118 9H6a1.500 1.500 0 01-1.500-1.500V5A1.500 1.500 0 016 3.500zM6 10.500h12a1.500 1.500 0 011.500 1.500v2.500A1.500 1.500 0 0118 16H6a1.500 1.500 0 01-1.500-1.500V12A1.500 1.500 0 016 10.500zM6 17.500h12a1.500 1.500 0 011.500 1.500v.5A1.500 1.500 0 0118 21H6a1.500 1.500 0 01-1.500-1.500V19A1.500 1.500 0 016 17.500z"/></svg><span>Library</span></button>
+  </nav>
+  <section id="np" class="np" aria-label="Now playing"></section>
+  <div id="scrim" class="scrim" data-a="closeAll"></div>
+  <div id="sheet" class="sheet"></div>
+  <aside id="drawer" class="drawer" aria-label="Menu"></aside>
+  <div id="toast" class="toast" role="status"></div>
+</div>
+<script src="js/themes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/screens-main.js"></script>
+<script src="js/screens-quran.js"></script>
+<script src="js/feeds.js"></script>
+<script src="js/screens-browse.js"></script>
+<script src="js/screens-more.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

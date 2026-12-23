@@ -1,0 +1,4 @@
+Honeymelo
+Qur'an text and translation data: quran-json (CC BY-SA 4.0).
+Fonts: Amiri, Inter, Space Grotesk (SIL Open Font License).
+Podcast episodes stream from each publisher's own feed (Yaqeen Podcast, The Digital Sisterhood). Honeymelo does not host or copy their audio.
