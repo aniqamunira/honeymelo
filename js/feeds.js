@@ -18,9 +18,34 @@ HM.FEEDS=[
    ['What You Will Regret At Life\u2019s End, And How To Avoid It | Khutbah by Dr. Omar Suleiman',1453,'https://www.buzzsprout.com/1014445/episodes/20081590-what-you-will-regret-at-life-s-end-and-how-to-avoid-it-khutbah-by-dr-omar-suleiman.mp3'],
    ['How Much Divorce Are You Seeing? | Signs of the Hour Ep. 22 | Dr. Omar Suleiman',919,'https://www.buzzsprout.com/1014445/episodes/20081562-how-much-divorce-are-you-seeing-signs-of-the-hour-ep-22-dr-omar-suleiman.mp3']
   ]},
+ {id:'belal',title:'Belal Assaad',author:'Belal Assaad',type:'lecture',cat:'Lectures',tier:2,
+  tags:['focus','commute','hopeful','repentant','grateful'],feed:'https://media.rss.com/belalassaad/feed.xml',site:'https://rss.com/podcasts/belalassaad',
+  about:'Talks and reminders from Sheikh Belal Assaad on faith, character and everyday life as a Muslim.',
+  snap:'23 Dec 2026',
+  eps:[
+   ['Why are we so obsessed with our appearance?',3794,'https://content.rss.com/episodes/224902/3387696/belalassaad/2026_12_06_05_50_59_b5a8e1e0-0b2a-4706-b98b-f627b53c9784.mp3'],
+   ['The etiquettes of joking in Islam',3994,'https://content.rss.com/episodes/224902/3375620/belalassaad/2026_12_02_04_56_30_848253a1-e118-4606-a893-6d30305f1f9b.mp3'],
+   ['Assume well of Allah',3126,'https://content.rss.com/episodes/224902/3341547/belalassaad/2026_11_21_20_37_48_13d544cf-dc4f-4612-90ac-151a3a867420.mp3'],
+   ['The Path to Sweetness of Faith',3345,'https://content.rss.com/episodes/224902/3326210/belalassaad/2026_11_16_21_58_00_75497abe-60c5-48c7-bbb6-5c785e5140b4.mp3'],
+   ['Doublethink: Are you lying to yourself?',4089,'https://content.rss.com/episodes/224902/3313373/belalassaad/2026_11_12_04_19_11_4f212099-267b-44e9-9e7d-1b9a9397c650.mp3'],
+   ['Men and Women: Understanding our rights and responsibilities',2863,'https://content.rss.com/episodes/224902/3233861/belalassaad/2026_10_14_11_18_59_634425e5-86c6-4cba-bece-12a289d95e08.mp3']
+  ]},
+ {id:'yqseerah',title:'Seerah of the Prophet, Yasir Qadhi',author:'Supporting Yasir Qadhi',type:'lecture',cat:'Seerah',tier:1,
+  tags:['calm','commute','focus','hopeful'],feed:'https://anchor.fm/s/1789206c/podcast/rss',site:'https://podcasters.spotify.com/pod/show/seerahoftheprophet',
+  about:'The full Seerah lecture series by Shaykh Dr. Yasir Qadhi, studying the life of the Prophet from the original sources.',
+  snap:'23 Dec 2026',
+  eps:[
+   ['Seerah Part 104: The 1st Rightful Khalifah of Islam (2)',4657,'https://anchor.fm/s/1789206c/podcast/play/16630959/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-15%2F6712142fb87223d1c39ab606bf0e7588.m4a'],
+   ['Seerah Part 103: The 1st Rightful Khalifah of Islam (1)',1648,'https://anchor.fm/s/1789206c/podcast/play/16630680/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-15%2F1f913c0b20960626b2728927b953f7f7.m4a'],
+   ['Seerah Part 102: The Mosque and Grave of Muhammad',5205,'https://anchor.fm/s/1789206c/podcast/play/16521475/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-13%2F7ed6b4f6508ace5c3fdaf518bfbda391.m4a'],
+   ['Seerah Part 101: The Death of Prophet Muhammad',6420,'https://anchor.fm/s/1789206c/podcast/play/16521413/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-13%2F7def240eecc14a06a269e2cdf8cd643a.m4a'],
+   ['Seerah Part 100: The Farewell Hajj',4885,'https://anchor.fm/s/1789206c/podcast/play/16521374/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-13%2F6328ac70b6b207eef417d30e8f2b76aa.m4a'],
+   ['Seerah Part 99: Verse of the Sword and Hajj of Abu Bakr',4438,'https://anchor.fm/s/1789206c/podcast/play/16521346/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-13%2F7b2eba0476343f695e59a7ffa30bede2.m4a']
+  ]},
  {id:'dsis',title:'The Digital Sisterhood',author:'The Digital Sisterhood',type:'podcast',cat:'Podcasts',tier:5,
   tags:['hopeful','sad','lonely','grateful','calm'],feed:'https://feeds.megaphone.fm/NEXTBFZ9418844130',site:'https://www.thedigitalsisterhood.com',
   about:'Stories that connect us and reveal universal truths. Muslim women share honest, personal journeys of faith, loss, healing and hope.',
+  img:'https://megaphone-images.spotifycdn.com/podcasts/87d769da-8353-11ed-908c-a37b5b4c94f6/image/3ebf44640ca41e2fee537bf9be90f46c.jpeg?max-w=600&max-h=600&fit=crop&auto=format,compress',
   snap:'12 Dec 2026',
   eps:[
    ['The Crown of Light',4991,'https://pdst.fm/e/traffic.megaphone.fm/APL5764212105.mp3'],
@@ -40,7 +65,7 @@ function put(f,eps){
     ORDER.talk.push(id); });
 }
 HM.FEEDS.forEach(f=>{
-  HM.SHOWS.push({id:f.id,title:f.title,type:f.type,cat:f.cat,tier:f.tier,tags:f.tags,about:f.about,eps:f.eps,feed:true,author:f.author,site:f.site});
+  HM.SHOWS.push({id:f.id,title:f.title,type:f.type,cat:f.cat,tier:f.tier,tags:f.tags,about:f.about,eps:f.eps,feed:true,author:f.author,site:f.site,img:f.img});
   put(f,f.eps); HM.feedStatus[f.id]='snapshot';
 });
 /* try the live feed. Works when the page is hosted where the feed allows it; otherwise the snapshot stays. */
