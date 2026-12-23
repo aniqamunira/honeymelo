@@ -16,7 +16,7 @@ ALB.forEach(a=>{ if(!HM.collections.some(c=>c.id===a.id)) HM.collections.push({i
 
 const CATS={
  podcasts:{t:'Podcasts',s:'Stories and talks',tier:2,shows:['dsis','seerah','habits','kids','adhkar','ramadan','calm'],colls:['morning','ten','kids'],eps:t=>t.kind==='talk'&&t.type==='podcast'},
- lectures:{t:'Lectures',s:'Talks and reminders',tier:3,shows:['yaqeen','belal','friday','history'],colls:['ten'],more:['habits','ramadan'],eps:t=>t.type==='lecture'},
+ lectures:{t:'Lectures',s:'Talks and reminders',tier:3,shows:['yaqeen','omar','menk','yasmin','tim','dunia','belal','friday','history'],colls:['ten'],more:['habits','ramadan'],eps:t=>t.type==='lecture'},
  nasheeds:{t:'Nasheeds',s:'Vocals and more',tier:5,albums:['al-praise','al-hope','al-salawat'],colls:[],eps:t=>t.kind==='nasheed',epsT:'All nasheeds'},
  lofi:{t:'Halal lofi',s:'Study and focus',tier:3,albums:['al-study','al-morning','al-night'],colls:['gentle'],eps:t=>t.kind==='lofi',epsT:'All tracks',note:'Generated live in your browser. No vocals, no drums.'},
  kids:{t:'Kids\u2019 stories',s:'Calm stories for little ones',tier:4,shows:['kids','calm'],colls:['kids','gentle'],eps:t=>t.show==='kids'},
@@ -25,7 +25,7 @@ const CATS={
  history:{t:'History',s:'Scholars, libraries and trade routes',tier:3,shows:['history','seerah','friday'],colls:[],eps:t=>t.show==='history'},
  ramadan:{t:'Ramadan',s:'Plan and prepare',tier:5,shows:['ramadan','friday','adhkar'],colls:['gentle','ten'],eps:t=>t.show==='ramadan'},
  sleep:{t:'Sleep and calm',s:'Wind down gently',tier:4,shows:['calm','kids'],colls:['gentle','al-night'],eps:t=>(t.tags||[]).indexOf('sleep')>=0},
- habits:{t:'Self-improvement',s:'Small, steady habits',tier:2,shows:['habits','friday','calm'],colls:['ten'],eps:t=>t.show==='habits'}
+ habits:{t:'Self-improvement',s:'Small, steady habits',tier:2,shows:['habits','yasmin','dunia','menk','friday','calm'],colls:['ten'],eps:t=>t.show==='habits'}
 };
 HM.CATS=CATS;
 

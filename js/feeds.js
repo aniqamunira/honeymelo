@@ -42,6 +42,63 @@ HM.FEEDS=[
    ['Seerah Part 100: The Farewell Hajj',4885,'https://anchor.fm/s/1789206c/podcast/play/16521374/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-13%2F6328ac70b6b207eef417d30e8f2b76aa.m4a'],
    ['Seerah Part 99: Verse of the Sword and Hajj of Abu Bakr',4438,'https://anchor.fm/s/1789206c/podcast/play/16521346/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-13%2F7b2eba0476343f695e59a7ffa30bede2.m4a']
   ]},
+ {id:'omar',title:'Omar Suleiman',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:3,
+  tags:['focus','commute','hopeful','sad'],feed:'https://rss.muslimcentral.com/omar-suleiman.rss',site:'https://muslimcentral.com',
+  about:'Reminders, series and Qur\u2019an reflections from Dr. Omar Suleiman, including Signs of the Hour. Free audio from Muslim Central.',
+  snap:'23 Dec 2026',
+  eps:[
+   ["What If You're Chasing The Wrong Success",1384,'https://podcasts.muslimcentral.com/omar-suleiman/omar-suleiman-muslimcentral.com-what-if-youre-chasing-the-wrong-success-2026-12-18.mp3'],
+   ['Signs Of The Hour #30 How Will You Know Who The Mahdi Is',3340,'https://podcasts.muslimcentral.com/omar-suleiman/omar-suleiman-muslimcentral.com-signs-of-the-hour-30-how-will-you-know-who-the-mahdi-is-2026-12-15.mp3'],
+   ['Why Is This Surah Named After Sajdah - Prostration, Surah As-Sajdah #02',1220,'https://podcasts.muslimcentral.com/omar-suleiman/omar-suleiman-muslimcentral.com-why-is-this-surah-named-after-sajdah-prostration-surah-as-sajdah-02-2026-12-14.mp3'],
+   ['Why Did Allah Create Us Weak',1455,'https://podcasts.muslimcentral.com/omar-suleiman/omar-suleiman-muslimcentral.com-why-did-allah-create-us-weak-2026-12-11.mp3'],
+   ['Signs Of The Hour #29 Where Should Muslims Go Before The Dajjal',1922,'https://podcasts.muslimcentral.com/omar-suleiman/omar-suleiman-muslimcentral.com-signs-of-the-hour-29-where-should-muslims-go-before-the-dajjal-2026-12-08.mp3'],
+   ['How To Connect To Every Surah In The Quran, Surah As-Sajdah Ep. 1',2759,'https://podcasts.muslimcentral.com/omar-suleiman/omar-suleiman-muslimcentral.com-how-to-connect-to-every-surah-in-the-quran-surah-as-sajdah-ep-1-2026-12-07.mp3']
+  ]},
+ {id:'menk',title:'Mufti Menk',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:2,
+  tags:['hopeful','grateful','sad','commute','family'],feed:'https://rss.muslimcentral.com/mufti-menk.rss',site:'https://muslimcentral.com',
+  about:'Talks and reminders from Mufti Ismail Menk on faith, patience, gratitude and family life. Free audio from Muslim Central.',
+  snap:'23 Dec 2026',
+  eps:[
+   ['Why Is This Happening to Me: Trusting Allah Through Hardship',2469,'https://podcasts.muslimcentral.com/mufti-menk/mufti-menk-muslimcentral.com-divince-legacy-tour-2026-melbourne-why-is-this-happening-to-me-trusting-allah-through-hardship-2026-11-15.mp3'],
+   ['Gratitude and Giving Thanks',631,'https://podcasts.muslimcentral.com/mufti-menk/mufti-menk-muslimcentral.com-gratitude-and-giving-thanks-al-ameen-college-2026-11-13.mp3'],
+   ['Why Make Peace Resolving Your Disputes',1554,'https://podcasts.muslimcentral.com/mufti-menk/mufti-menk-muslimcentral.com-why-make-peace-resolving-your-disputes-2026-11-06.mp3'],
+   ['Lessons from African Roads and Safari',2437,'https://podcasts.muslimcentral.com/mufti-menk/mufti-menk-muslimcentral.com-lessons-from-african-roads-safari-cape-town-2026-10-28.mp3'],
+   ['Lessons from the Prophetic Household',2148,'https://podcasts.muslimcentral.com/mufti-menk/mufti-menk-muslimcentral.com-lessons-from-the-prophetic-household-light-upon-light-tanzania-2026-2026-10-27.mp3']
+  ]},
+ {id:'yasmin',title:'Yasmin Mogahed',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:4,
+  tags:['calm','sad','lonely','hopeful','grateful'],feed:'https://rss.muslimcentral.com/yasmin-mogahed.rss',site:'https://muslimcentral.com',
+  about:'Talks on the heart, healing and finding peace from Yasmin Mogahed. Free audio from Muslim Central.',
+  snap:'23 Dec 2026',
+  eps:[
+   ['Restored Roots: Breaking the Curse of Generational Trauma',8779,'https://podcasts.muslimcentral.com/yasmin-mogahed/yasmin-mogahed-muslimcentral.com-restored-roots-breaking-the-curse-ofgenerational-trauma-2026-11-24.mp3'],
+   ['From stuck to serene',3371,'https://podcasts.muslimcentral.com/yasmin-mogahed/yasmin-mogahed-muslimcentral.com-from-stuck-to-serene-2026-10-31.mp3'],
+   ['The duniya deception',2101,'https://podcasts.muslimcentral.com/yasmin-mogahed/yasmin-mogahed-muslimcentral.com-the-duniya-deception-2026-10-01.mp3'],
+   ['The Pleasure trap',3948,'https://podcasts.muslimcentral.com/yasmin-mogahed/yasmin-mogahed-muslimcentral.com-the-pleasure-trap-2026-10-01.mp3'],
+   ['The true happiness formula',3354,'https://podcasts.muslimcentral.com/yasmin-mogahed/yasmin-mogahed-muslimcentral.com-the-true-happiness-formula-2026-09-17.mp3']
+  ]},
+ {id:'tim',title:'Tim Humble',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:3,
+  tags:['focus','commute','repentant','hopeful'],feed:'https://rss.muslimcentral.com/tim-humble.rss',site:'https://muslimcentral.com',
+  about:'Lessons on seeking knowledge, character and the early generations of Islam from Shaykh Tim Humble. Free audio from Muslim Central.',
+  snap:'23 Dec 2026',
+  eps:[
+   ['Stories of Golden Generations of Islam #05: Why a True Believer Never Needs to Hide Behind Lies',4020,'https://podcasts.muslimcentral.com/tim-humble/tim-humble-muslimcentral.com-stories-of-golden-generations-of-islam-05-why-a-true-believer-never-needs-to-hide-behind-lies-2026-12-10.mp3'],
+   ['Taiyyah Abu Ishaq Al-Ilbiri #15: Why We Reject The Advice We Need Most',3502,'https://podcasts.muslimcentral.com/tim-humble/tim-humble-muslimcentral.com-taiyyah-abu-ishaq-al-ilbiri-15-why-we-reject-the-advice-we-need-most-2026-11-30.mp3'],
+   ['Taiyyah Abu Ishaq Al-Ilbiri #14: New to Seeking Knowledge, Get This Right From the Start',3305,'https://podcasts.muslimcentral.com/tim-humble/tim-humble-muslimcentral.com-taiyyah-abu-ishaq-al-ilbir-14-new-to-seeking-knowledge-get-this-right-from-the-start-2026-11-10.mp3'],
+   ['Taiyyah Abu Ishaq Al-Ilbiri #13: What Will You Say When Allah Asks About Your Knowledge',3678,'https://podcasts.muslimcentral.com/tim-humble/tim-humble-muslimcentral.com-taiyyah-abu-ishaq-al-ilbiri-13-what-will-you-say-when-allah-asks-about-your-knowledge-2026-10-14.mp3'],
+   ['Taiyyah Abu Ishaq Al-Ilbiri #12: What Ruins A Student Of Knowledge',2483,'https://podcasts.muslimcentral.com/tim-humble/tim-humble-muslimcentral.com-taiyyah-abu-ishaq-al-ilbiri-12-what-ruins-a-student-of-knowledge-2026-09-18.mp3'],
+   ['Taiyyah Abu Ishaq Al-Ilbiri #11: Why You Keep Giving Up On Seeking Knowledge',2568,'https://podcasts.muslimcentral.com/tim-humble/tim-humble-muslimcentral.com-taiyyah-abu-ishaq-al-ilbiri-11-why-you-keep-giving-up-on-seeking-knowledge-2026-08-27.mp3']
+  ]},
+ {id:'dunia',title:'Dunia Shuaib',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:5,
+  tags:['hopeful','family','grateful','calm'],feed:'https://rss.muslimcentral.com/dunia-shuaib.rss',site:'https://muslimcentral.com',
+  about:'Talks on faith, family, healing and doing good from Dunia Shuaib. Free audio from Muslim Central.',
+  snap:'23 Dec 2026',
+  eps:[
+   ['Reconnect QA',3917,'https://podcasts.muslimcentral.com/dunia-shuaib/dunia-shuaib-muslimcentral.com-reconnect-qa-2026-11-29.mp3'],
+   ['Reconnect Q&A',3449,'https://podcasts.muslimcentral.com/dunia-shuaib/dunia-shuaib-muslimcentral.com-reconnect-q-a-2026-11-27.mp3'],
+   ['Do These Easy Actions For Big Rewards in Ramadan',3120,'https://podcasts.muslimcentral.com/dunia-shuaib/dunia-shuaib-muslimcentral.com-do-these-easy-actions-for-big-rewards-in-ramadan-2024-03-14.mp3'],
+   ['The Psychological Effects of Doing Good and Forbidding Evil',1302,'https://podcasts.muslimcentral.com/dunia-shuaib/dunia-shuaib-muslimcentral.com-the-psychological-effects-of-doing-good-and-forbidding-evil-by-icna-mas-convention-2023-03-27.mp3'],
+   ['Justice starts at home',1421,'https://podcasts.muslimcentral.com/dunia-shuaib/dunia-shuaib-muslimcentral.com-sr-icna-mas-convention-2022-baltimore-md-2023-03-27.mp3']
+  ]},
  {id:'dsis',title:'The Digital Sisterhood',author:'The Digital Sisterhood',type:'podcast',cat:'Podcasts',tier:5,
   tags:['hopeful','sad','lonely','grateful','calm'],feed:'https://feeds.megaphone.fm/NEXTBFZ9418844130',site:'https://www.thedigitalsisterhood.com',
   about:'Stories that connect us and reveal universal truths. Muslim women share honest, personal journeys of faith, loss, healing and hope.',
