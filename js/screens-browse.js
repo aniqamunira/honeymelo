@@ -15,8 +15,9 @@ const ALB=[
 ALB.forEach(a=>{ if(!HM.collections.some(c=>c.id===a.id)) HM.collections.push({id:a.id,t:a.t,tier:a.tier,f:null,ids:a.ids,s:a.s,album:true}); });
 
 const CATS={
- podcasts:{t:'Podcasts',s:'Stories and talks',tier:2,shows:['dsis','seerah','habits','kids','adhkar','ramadan','calm'],colls:['morning','ten','kids'],eps:t=>t.kind==='talk'&&t.type==='podcast'},
- lectures:{t:'Lectures',s:'Talks and reminders',tier:3,shows:['yaqeen','omar','menk','yasmin','tim','dunia','belal','friday','history'],colls:['ten'],more:['habits','ramadan'],eps:t=>t.type==='lecture'},
+ podcasts:{t:'Podcasts',s:'Talks, stories and reminders',tier:2,
+  groups:[['Reminders and faith',['omar','menk','yaqeen','belal','tim','friday']],['Heart and healing',['yasmin','dunia','dsis']],['Seerah and history',['yqseerah','seerah','history']],['Family and kids',['kids','calm']],['Daily practice',['adhkar','ramadan','habits']]],
+  shows:['omar','dsis','yqseerah','menk','yasmin'],colls:['morning','ten','kids'],eps:t=>t.kind==='talk'},
  nasheeds:{t:'Nasheeds',s:'Vocals and more',tier:5,albums:['al-praise','al-hope','al-salawat'],colls:[],eps:t=>t.kind==='nasheed',epsT:'All nasheeds'},
  lofi:{t:'Halal lofi',s:'Study and focus',tier:3,albums:['al-study','al-morning','al-night'],colls:['gentle'],eps:t=>t.kind==='lofi',epsT:'All tracks',note:'Generated live in your browser. No vocals, no drums.'},
  kids:{t:'Kids\u2019 stories',s:'Calm stories for little ones',tier:4,shows:['kids','calm'],colls:['kids','gentle'],eps:t=>t.show==='kids'},
@@ -53,7 +54,7 @@ S.category=p=>{
   const html='<div class="pg"><div style="display:flex;align-items:center;gap:12px">'+U.back()+'<div style="flex:1;min-width:0"><h1 style="margin:0;font-size:26px;line-height:30px;font-weight:700;letter-spacing:-.02em">'+esc(c.t)+'</h1><div style="font-size:13px;color:var(--muted);margin-top:2px">'+esc(c.s)+'</div></div>'+U.rb(ic('search'),'data-a="go" data-s="search" aria-label="Search"')+'</div>'+
    feat+(c.note?'<div class="banner" style="margin-top:12px">'+esc(c.note)+'</div>':'')+
    (albums.length?shelf('Albums',albums.map(mcard).join('')):'')+
-   (shows.length?shelf('Shows',shows.map(HM.showCard).join('')):'')+
+   (c.groups?c.groups.map(g=>{ const xs=g[1].map(id=>HM.SHOWS.find(z=>z.id===id)).filter(Boolean); return xs.length?shelf(g[0],xs.map(HM.showCard).join('')):''; }).join(''):(shows.length?shelf('Shows',shows.map(HM.showCard).join('')):''))+
    (colls.length?shelf('Collections',colls.map(mcard).join('')):'')+
    (more.length?shelf('You might also like',more.map(HM.showCard).join('')):'')+
    (top5.length?shelf(c.epsT||'Popular episodes',top5.map((id,i)=>ecard(id,key,i)).join(''),'<button data-a="go" data-s="'+seeAll+'" data-id="'+p.id+'" style="font-size:14px;font-weight:600;color:var(--acc-txt)">See all</button>'):'')+'</div>';

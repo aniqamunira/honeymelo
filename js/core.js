@@ -98,6 +98,7 @@ HM.logo=(animated,paused)=>'<svg class="logo'+(animated&&!paused?' pulse':'')+'"
 
 /* ---------- artwork (solid colours, no gradients) ---------- */
 HM.art=(t,size,radius)=>{
+  { const sh=HM.showOf&&HM.showOf(t); if(sh) return HM.cover(sh,size,radius); }
   const r=radius==null?15:radius, col='var(--t'+((t.tier||1))+'a)';
   const inner = t.kind==='quran'&&size>=44 ? '<div class="ar" style="font-size:'+Math.round(size*.34)+'px;line-height:1;font-weight:700;color:#fff">'+HM.esc(t.ar||'')+'</div>':'';
   return '<div class="art" style="width:'+size+'px;height:'+size+'px;border-radius:'+r+'px;background:'+col+';box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;position:relative">'+(HM.showImg?HM.showImg(t):'')+inner+'</div>';

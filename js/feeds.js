@@ -5,7 +5,7 @@
 const HM=window.HM, T=HM.tracks, ORDER=HM.order;
 const mm=(h,m,s)=>h*3600+m*60+s;
 HM.FEEDS=[
- {id:'yaqeen',title:'Yaqeen Podcast',author:'Yaqeen Institute for Islamic Research',type:'lecture',cat:'Lectures',tier:3,
+ {id:'yaqeen',title:'Yaqeen Podcast',author:'Yaqeen Institute for Islamic Research',type:'podcast',cat:'Podcasts',tier:3,
   tags:['focus','commute','hopeful','repentant'],feed:'https://rss.buzzsprout.com/1014445.rss',site:'https://yaqeeninstitute.org',
   about:'Islamic lectures, conversations and discussions from Yaqeen Institute for Islamic Research, with khutbahs, series and short reminders.',
   snap:'12 Dec 2026',
@@ -18,7 +18,7 @@ HM.FEEDS=[
    ['What You Will Regret At Life\u2019s End, And How To Avoid It | Khutbah by Dr. Omar Suleiman',1453,'https://www.buzzsprout.com/1014445/episodes/20081590-what-you-will-regret-at-life-s-end-and-how-to-avoid-it-khutbah-by-dr-omar-suleiman.mp3'],
    ['How Much Divorce Are You Seeing? | Signs of the Hour Ep. 22 | Dr. Omar Suleiman',919,'https://www.buzzsprout.com/1014445/episodes/20081562-how-much-divorce-are-you-seeing-signs-of-the-hour-ep-22-dr-omar-suleiman.mp3']
   ]},
- {id:'belal',title:'Belal Assaad',author:'Belal Assaad',type:'lecture',cat:'Lectures',tier:2,
+ {id:'belal',title:'Belal Assaad',author:'Belal Assaad',type:'podcast',cat:'Podcasts',tier:2,
   tags:['focus','commute','hopeful','repentant','grateful'],feed:'https://media.rss.com/belalassaad/feed.xml',site:'https://rss.com/podcasts/belalassaad',
   about:'Talks and reminders from Sheikh Belal Assaad on faith, character and everyday life as a Muslim.',
   snap:'23 Dec 2026',
@@ -30,7 +30,7 @@ HM.FEEDS=[
    ['Doublethink: Are you lying to yourself?',4089,'https://content.rss.com/episodes/224902/3313373/belalassaad/2026_11_12_04_19_11_4f212099-267b-44e9-9e7d-1b9a9397c650.mp3'],
    ['Men and Women: Understanding our rights and responsibilities',2863,'https://content.rss.com/episodes/224902/3233861/belalassaad/2026_10_14_11_18_59_634425e5-86c6-4cba-bece-12a289d95e08.mp3']
   ]},
- {id:'yqseerah',title:'Seerah of the Prophet, Yasir Qadhi',author:'Supporting Yasir Qadhi',type:'lecture',cat:'Seerah',tier:1,
+ {id:'yqseerah',title:'Seerah of the Prophet, Yasir Qadhi',author:'Supporting Yasir Qadhi',type:'podcast',cat:'Seerah',tier:1,
   tags:['calm','commute','focus','hopeful'],feed:'https://anchor.fm/s/1789206c/podcast/rss',site:'https://podcasters.spotify.com/pod/show/seerahoftheprophet',
   about:'The full Seerah lecture series by Shaykh Dr. Yasir Qadhi, studying the life of the Prophet from the original sources.',
   snap:'23 Dec 2026',
@@ -42,7 +42,7 @@ HM.FEEDS=[
    ['Seerah Part 100: The Farewell Hajj',4885,'https://anchor.fm/s/1789206c/podcast/play/16521374/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-13%2F6328ac70b6b207eef417d30e8f2b76aa.m4a'],
    ['Seerah Part 99: Verse of the Sword and Hajj of Abu Bakr',4438,'https://anchor.fm/s/1789206c/podcast/play/16521346/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-07-13%2F7b2eba0476343f695e59a7ffa30bede2.m4a']
   ]},
- {id:'omar',title:'Omar Suleiman',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:3,
+ {id:'omar',title:'Omar Suleiman',author:'Muslim Central',type:'podcast',cat:'Podcasts',tier:3,
   tags:['focus','commute','hopeful','sad'],feed:'https://rss.muslimcentral.com/omar-suleiman.rss',site:'https://muslimcentral.com',
   about:'Reminders, series and Qur\u2019an reflections from Dr. Omar Suleiman, including Signs of the Hour. Free audio from Muslim Central.',
   snap:'23 Dec 2026',
@@ -54,7 +54,7 @@ HM.FEEDS=[
    ['Signs Of The Hour #29 Where Should Muslims Go Before The Dajjal',1922,'https://podcasts.muslimcentral.com/omar-suleiman/omar-suleiman-muslimcentral.com-signs-of-the-hour-29-where-should-muslims-go-before-the-dajjal-2026-12-08.mp3'],
    ['How To Connect To Every Surah In The Quran, Surah As-Sajdah Ep. 1',2759,'https://podcasts.muslimcentral.com/omar-suleiman/omar-suleiman-muslimcentral.com-how-to-connect-to-every-surah-in-the-quran-surah-as-sajdah-ep-1-2026-12-07.mp3']
   ]},
- {id:'menk',title:'Mufti Menk',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:2,
+ {id:'menk',title:'Mufti Menk',author:'Muslim Central',type:'podcast',cat:'Podcasts',tier:2,
   tags:['hopeful','grateful','sad','commute','family'],feed:'https://rss.muslimcentral.com/mufti-menk.rss',site:'https://muslimcentral.com',
   about:'Talks and reminders from Mufti Ismail Menk on faith, patience, gratitude and family life. Free audio from Muslim Central.',
   snap:'23 Dec 2026',
@@ -65,7 +65,7 @@ HM.FEEDS=[
    ['Lessons from African Roads and Safari',2437,'https://podcasts.muslimcentral.com/mufti-menk/mufti-menk-muslimcentral.com-lessons-from-african-roads-safari-cape-town-2026-10-28.mp3'],
    ['Lessons from the Prophetic Household',2148,'https://podcasts.muslimcentral.com/mufti-menk/mufti-menk-muslimcentral.com-lessons-from-the-prophetic-household-light-upon-light-tanzania-2026-2026-10-27.mp3']
   ]},
- {id:'yasmin',title:'Yasmin Mogahed',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:4,
+ {id:'yasmin',title:'Yasmin Mogahed',author:'Muslim Central',type:'podcast',cat:'Podcasts',tier:4,
   tags:['calm','sad','lonely','hopeful','grateful'],feed:'https://rss.muslimcentral.com/yasmin-mogahed.rss',site:'https://muslimcentral.com',
   about:'Talks on the heart, healing and finding peace from Yasmin Mogahed. Free audio from Muslim Central.',
   snap:'23 Dec 2026',
@@ -76,7 +76,7 @@ HM.FEEDS=[
    ['The Pleasure trap',3948,'https://podcasts.muslimcentral.com/yasmin-mogahed/yasmin-mogahed-muslimcentral.com-the-pleasure-trap-2026-10-01.mp3'],
    ['The true happiness formula',3354,'https://podcasts.muslimcentral.com/yasmin-mogahed/yasmin-mogahed-muslimcentral.com-the-true-happiness-formula-2026-09-17.mp3']
   ]},
- {id:'tim',title:'Tim Humble',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:3,
+ {id:'tim',title:'Tim Humble',author:'Muslim Central',type:'podcast',cat:'Podcasts',tier:3,
   tags:['focus','commute','repentant','hopeful'],feed:'https://rss.muslimcentral.com/tim-humble.rss',site:'https://muslimcentral.com',
   about:'Lessons on seeking knowledge, character and the early generations of Islam from Shaykh Tim Humble. Free audio from Muslim Central.',
   snap:'23 Dec 2026',
@@ -88,7 +88,7 @@ HM.FEEDS=[
    ['Taiyyah Abu Ishaq Al-Ilbiri #12: What Ruins A Student Of Knowledge',2483,'https://podcasts.muslimcentral.com/tim-humble/tim-humble-muslimcentral.com-taiyyah-abu-ishaq-al-ilbiri-12-what-ruins-a-student-of-knowledge-2026-09-18.mp3'],
    ['Taiyyah Abu Ishaq Al-Ilbiri #11: Why You Keep Giving Up On Seeking Knowledge',2568,'https://podcasts.muslimcentral.com/tim-humble/tim-humble-muslimcentral.com-taiyyah-abu-ishaq-al-ilbiri-11-why-you-keep-giving-up-on-seeking-knowledge-2026-08-27.mp3']
   ]},
- {id:'dunia',title:'Dunia Shuaib',author:'Muslim Central',type:'lecture',cat:'Lectures',tier:5,
+ {id:'dunia',title:'Dunia Shuaib',author:'Muslim Central',type:'podcast',cat:'Podcasts',tier:5,
   tags:['hopeful','family','grateful','calm'],feed:'https://rss.muslimcentral.com/dunia-shuaib.rss',site:'https://muslimcentral.com',
   about:'Talks on faith, family, healing and doing good from Dunia Shuaib. Free audio from Muslim Central.',
   snap:'23 Dec 2026',

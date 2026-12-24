@@ -2,17 +2,17 @@
 (function(){
 const HM = window.HM = window.HM || {};
 
-HM.INTERESTS = ['Quran recitation','Tafsir','Seerah','Stories of the Prophets','Duas and adhkar','Nasheeds','Halal lofi',"Kids' stories",'Lectures','Self-improvement','History','Family and parenting','Sleep and calm','Audiobooks','Ramadan'];
+HM.INTERESTS = ['Quran recitation','Tafsir','Seerah','Stories of the Prophets','Duas and adhkar','Nasheeds','Halal lofi',"Kids' stories",'Podcasts','Self-improvement','History','Family and parenting','Sleep and calm','Audiobooks','Ramadan'];
 
 HM.SHOWS = [
  {id:'seerah',title:'Seerah in Stories',type:'podcast',cat:'Seerah',tier:1,tags:['calm','commute','family','hopeful'],about:'The life of the Prophet, told one gentle story at a time.',eps:[['Before the revelation',28],['The first revelation',24],['Quiet days in Makkah',31],['The journey to Taif',26],['Hijrah to Madinah',34],['Building the masjid',22]]},
  {id:'habits',title:'Hearts and Habits',type:'podcast',cat:'Self-improvement',tier:2,tags:['focus','commute','hopeful','stressed','repentant'],about:'Small, steady habits for a calmer and more grateful life.',eps:[['Small steps that stick',19],['Guarding your time',23],['Gratitude as a habit',17],['Patience in practice',21],['Keeping up with prayer',25],['Slow mornings',15]]},
- {id:'friday',title:'Friday Reminders',type:'lecture',cat:'Lectures',tier:3,tags:['commute','focus','grateful','repentant','hopeful'],about:'Short reminders to carry you through the week.',eps:[['Being kind to neighbours',12],['The value of silence',10],['Repairing relationships',14],['Giving quietly',9],['Turning back',13],['Trust and effort',11]]},
+ {id:'friday',title:'Friday Reminders',type:'podcast',cat:'Podcasts',tier:3,tags:['commute','focus','grateful','repentant','hopeful'],about:'Short reminders to carry you through the week.',eps:[['Being kind to neighbours',12],['The value of silence',10],['Repairing relationships',14],['Giving quietly',9],['Turning back',13],['Trust and effort',11]]},
  {id:'kids',title:'Bedtime Stories for Little Ones',type:'podcast',cat:"Kids' stories",tier:4,tags:['family','sleep','calm'],about:'Calm stories for children, with nothing scary.',eps:[['The honeybee and the mountain',9],['The kind shepherd',8],['Yusuf and the well',12],['The little whale',7],['A garden for Maryam',10],['The night traveller',8]]},
  {id:'adhkar',title:'Morning and Evening Adhkar',type:'podcast',cat:'Duas and adhkar',tier:5,tags:['calm','worried','stressed','sad','lonely','grateful'],about:'Daily remembrance, read slowly with meaning.',eps:[['Morning remembrance, part one',8],['Morning remembrance, part two',9],['Evening remembrance',10],['Duas for worry and calm',7],['Duas for gratitude',6],['Before sleep',6]]},
  {id:'ramadan',title:'Ramadan Ready',type:'podcast',cat:'Ramadan',tier:1,tags:['hopeful','joyful','family'],about:'Plan, prepare and make the most of every night.',eps:[['Before the crescent',20],['Planning your Ramadan',24],['Fasting with focus',18],['The last ten nights',27],['Family iftar',15],['After Ramadan',19]]},
  {id:'calm',title:'Calm Minds',type:'podcast',cat:'Sleep and calm',tier:2,tags:['sleep','calm','worried','stressed','sad','lonely'],about:'Slow breathing, remembrance and quiet reflection to unwind.',eps:[['Slow breathing and remembrance',14],['Unwinding the day',18],['Letting go of worry',16],['Night reflection',20],['Quiet reminders',12],['A gentle ending',10]]},
- {id:'history',title:'History of the Ummah',type:'lecture',cat:'History',tier:3,tags:['focus','commute'],about:'Scholars, libraries and trade routes across the centuries.',eps:[['The rightly guided leaders',32],['Libraries of Baghdad',29],['Andalus',35],['Scholars and scientists',30],['Trade routes',26],['Women of knowledge',28]]}
+ {id:'history',title:'History of the Ummah',type:'podcast',cat:'History',tier:3,tags:['focus','commute'],about:'Scholars, libraries and trade routes across the centuries.',eps:[['The rightly guided leaders',32],['Libraries of Baghdad',29],['Andalus',35],['Scholars and scientists',30],['Trade routes',26],['Women of knowledge',28]]}
 ];
 
 HM.NASHEEDS = [
@@ -99,8 +99,7 @@ HM.collections = [
  {id:'seerah',t:'Seerah',tier:2,f:t=>t.show==='seerah'},
  {id:'nasheeds',t:'Nasheeds',tier:5,f:t=>t.kind==='nasheed',s:'Vocals and more'},
  {id:'lofi',t:'Halal lofi',tier:3,f:t=>t.kind==='lofi',s:'Study and focus'},
- {id:'podcasts',t:'Podcasts',tier:2,f:t=>t.kind==='talk'&&t.type==='podcast'},
- {id:'lectures',t:'Lectures',tier:3,f:t=>t.kind==='talk'&&t.type==='lecture'}
+ {id:'podcasts',t:'Podcasts',tier:2,f:t=>t.kind==='talk'}
 ];
 HM.collIds = function(c){
   if(c.ids) return c.ids();
@@ -110,7 +109,7 @@ HM.collIds = function(c){
 HM.interestMap = {
  'Quran recitation':t=>t.kind==='quran','Tafsir':t=>t.show==='habits','Seerah':t=>t.show==='seerah','Stories of the Prophets':t=>t.show==='kids'||t.show==='seerah',
  'Duas and adhkar':t=>t.show==='adhkar','Nasheeds':t=>t.kind==='nasheed','Halal lofi':t=>t.kind==='lofi',"Kids' stories":t=>t.show==='kids',
- 'Lectures':t=>t.type==='lecture','Self-improvement':t=>t.show==='habits','History':t=>t.show==='history','Family and parenting':t=>(t.tags||[]).indexOf('family')>=0,
+ 'Podcasts':t=>t.kind==='talk','Self-improvement':t=>t.show==='habits','History':t=>t.show==='history','Family and parenting':t=>(t.tags||[]).indexOf('family')>=0,
  'Sleep and calm':t=>(t.tags||[]).indexOf('sleep')>=0,'Audiobooks':t=>t.show==='history','Ramadan':t=>t.show==='ramadan'
 };
 })();

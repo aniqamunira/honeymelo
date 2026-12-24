@@ -34,7 +34,22 @@ U.link=(t,attrs)=>'<button '+attrs+' style="font-size:14px;font-weight:600;color
 HM.head=(title,o)=>{o=o||{};return '<div style="display:flex;align-items:center;gap:12px">'+(o.noBack?'':U.back())+'<h1 style="margin:0;flex:1;font-size:26px;font-weight:700;letter-spacing:-.01em">'+esc(title)+'</h1>'+(o.right||'')+'</div>';};
 
 /* track list rows in the Collection style */
-HM.showImg=t=>{ const sh=t&&t.show&&HM.SHOWS.find(x=>x.id===t.show); return sh&&sh.img?'<img src="'+HM.esc(sh.img)+'" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':''; };
+/* Show covers: every show gets a designed cover (monogram plus a motif). A publisher image is layered on top when one is provided and loads. */
+HM.monogram=x=>{ const w=String(x.title||'?').replace(/[^A-Za-z\u00c0-\u024f ]/g,' ').split(/\s+/).filter(w=>w&&!/^(the|of|a|an|and)$/i.test(w)); return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase(); };
+HM.coverSvg=x=>{
+  let h=0; String(x.id).split('').forEach(c=>h=(h*31+c.charCodeAt(0))>>>0); const m=h%4, st='fill="none" stroke="rgba(255,255,255,.26)" stroke-width="1.5"';
+  const hex=(cx,cy,r)=>{ let d=''; for(let i=0;i<6;i++){ const a=Math.PI/3*i+Math.PI/6; d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1); } return '<path d="'+d+'Z" '+st+'/>'; };
+  let g='';
+  if(m===0){ [[100,34],[126,49],[100,64],[74,49],[126,79],[100,94],[152,34]].forEach(p=>g+=hex(p[0],p[1],15)); }
+  else if(m===1){ [34,60,86].forEach(r=>g+='<circle cx="118" cy="30" r="'+r+'" '+st+'/>'); }
+  else if(m===2){ g+='<rect x="76" y="12" width="50" height="50" '+st+'/><rect x="76" y="12" width="50" height="50" transform="rotate(45 101 37)" '+st+'/><circle cx="101" cy="37" r="9" '+st+'/>'; }
+  else { [[70,52],[84,66],[98,80]].forEach(a=>g+='<path d="M'+(a[0]-0)+' 140V'+(a[1]+40)+'a'+(60-(a[0]-70))+' '+(60-(a[0]-70))+' 0 0 1 '+(2*(60-(a[0]-70)))+' 0V140" '+st+' transform="translate('+(a[0]-42)+' -20) scale(.9)"/>'); g='<g>'+[0,1,2].map(i=>'<path d="M'+(78+i*12)+' 140V'+(66+i*12)+'a'+(34-i*12)+' '+(34-i*12)+' 0 0 1 '+(68-i*24)+' 0V140" '+st+'/>').join('')+'</g>'; }
+  return '<svg viewBox="0 0 140 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">'+g+'<text x="14" y="124" font-family="Space Grotesk,Inter,system-ui,sans-serif" font-weight="700" font-size="46" letter-spacing="-1.5" fill="#fff">'+HM.esc(HM.monogram(x))+'</text></svg>';
+};
+HM.coverImg=x=>x.img?'<img src="'+HM.esc(x.img)+'" alt="" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'';
+HM.cover=(x,size,r)=>'<div class="cov" style="position:relative;width:'+size+'px;height:'+size+'px;border-radius:'+(r==null?15:r)+'px;overflow:hidden;flex:none;background:var(--t'+(x.tier||1)+'a);box-shadow:inset 0 0 0 1px var(--line)">'+HM.coverSvg(x)+HM.coverImg(x)+'</div>';
+HM.showOf=t=>t&&t.show&&HM.SHOWS.find(x=>x.id===t.show);
+HM.showImg=t=>{ const sh=HM.showOf(t); return sh?HM.coverSvg(sh)+HM.coverImg(sh):''; };
 HM.lists={}; HM.L=(k,ids)=>{HM.lists[k]=ids;return k;};
 const dur=t=>t.kind==='lofi'?'Live':HM.fmt(t.secs);
 HM.trackRow=(id,key,i,o)=>{
