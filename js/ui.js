@@ -44,12 +44,16 @@ HM.coverSvg=x=>{
   else if(m===1){ [34,60,86].forEach(r=>g+='<circle cx="118" cy="30" r="'+r+'" '+st+'/>'); }
   else if(m===2){ g+='<rect x="76" y="12" width="50" height="50" '+st+'/><rect x="76" y="12" width="50" height="50" transform="rotate(45 101 37)" '+st+'/><circle cx="101" cy="37" r="9" '+st+'/>'; }
   else { [[70,52],[84,66],[98,80]].forEach(a=>g+='<path d="M'+(a[0]-0)+' 140V'+(a[1]+40)+'a'+(60-(a[0]-70))+' '+(60-(a[0]-70))+' 0 0 1 '+(2*(60-(a[0]-70)))+' 0V140" '+st+' transform="translate('+(a[0]-42)+' -20) scale(.9)"/>'); g='<g>'+[0,1,2].map(i=>'<path d="M'+(78+i*12)+' 140V'+(66+i*12)+'a'+(34-i*12)+' '+(34-i*12)+' 0 0 1 '+(68-i*24)+' 0V140" '+st+'/>').join('')+'</g>'; }
-  return '<svg viewBox="0 0 140 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">'+g+'<text x="14" y="124" font-family="Space Grotesk,Inter,system-ui,sans-serif" font-weight="700" font-size="46" letter-spacing="-1.5" fill="#fff">'+HM.esc(HM.monogram(x))+'</text></svg>';
+  return '<svg viewBox="0 0 140 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">'+g+'<text x="14" y="102" font-family="Space Grotesk,Inter,system-ui,sans-serif" font-weight="700" font-size="46" letter-spacing="-1.5" fill="#fff">'+HM.esc(HM.monogram(x))+'</text></svg>';
 };
-HM.coverImg=x=>x.img?'<img src="'+HM.esc(x.img)+'" alt="" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">':'';
-HM.cover=(x,size,r)=>'<div class="cov" style="position:relative;width:'+size+'px;height:'+size+'px;border-radius:'+(r==null?15:r)+'px;overflow:hidden;flex:none;background:var(--t'+(x.tier||1)+'a);box-shadow:inset 0 0 0 1px var(--line)">'+HM.coverSvg(x)+HM.coverImg(x)+'</div>';
+/* Your own cover files: drop img/covers/<show id>.jpg into the site and it shows on that show. */
+HM.coverImg=x=>{ const src=x.img||('img/covers/'+x.id+'.jpg'); return '<img src="'+HM.esc(src)+'" alt="" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'; };
+/* label strip with the publisher, on larger covers */
+HM.pubOf=x=>{ if(!x.feed) return ''; const m={yaqeen:'Yaqeen Institute',dsis:'The Digital Sisterhood',belal:'Belal Assaad',yqseerah:'Seerah of the Prophet'}; if(m[x.id]) return m[x.id]; return 'Muslim Central'; };
+HM.coverBand=(x,fs)=>{ const l=HM.pubOf(x); return l?'<div style="position:absolute;left:0;right:0;bottom:0;height:'+Math.round(fs*2.3)+'px;background:#0a0a0a;border-top:2px solid var(--acc);display:flex;align-items:center;padding:0 '+Math.round(fs*1.1)+'px;font-size:'+fs+'px;font-weight:600;color:#fff;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+HM.esc(l)+'</div>':''; };
+HM.cover=(x,size,r)=>'<div class="cov" style="position:relative;width:'+size+'px;height:'+size+'px;border-radius:'+(r==null?15:r)+'px;overflow:hidden;flex:none;background:var(--t'+(x.tier||1)+'a);box-shadow:inset 0 0 0 1px var(--line)">'+HM.coverSvg(x)+HM.coverImg(x)+(size>=100?HM.coverBand(x,Math.max(10,Math.round(size*.075))):'')+'</div>';
 HM.showOf=t=>t&&t.show&&HM.SHOWS.find(x=>x.id===t.show);
-HM.showImg=t=>{ const sh=HM.showOf(t); return sh?HM.coverSvg(sh)+HM.coverImg(sh):''; };
+HM.showImg=t=>{ const sh=HM.showOf(t); return sh?HM.coverSvg(sh)+HM.coverImg(sh)+HM.coverBand(sh,12):''; };
 HM.lists={}; HM.L=(k,ids)=>{HM.lists[k]=ids;return k;};
 const dur=t=>t.kind==='lofi'?'Live':HM.fmt(t.secs);
 HM.trackRow=(id,key,i,o)=>{
