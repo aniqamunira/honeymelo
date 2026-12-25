@@ -54,7 +54,7 @@ HM.coverBand=(x,fs)=>{ const l=HM.pubOf(x); return l?'<div style="position:absol
 HM.cover=(x,size,r)=>'<div class="cov" style="position:relative;width:'+size+'px;height:'+size+'px;border-radius:'+(r==null?15:r)+'px;overflow:hidden;flex:none;background:var(--t'+(x.tier||1)+'a);box-shadow:inset 0 0 0 1px var(--line)">'+HM.coverSvg(x)+HM.coverImg(x)+(size>=100?HM.coverBand(x,Math.max(10,Math.round(size*.075))):'')+'</div>';
 HM.showOf=t=>t&&t.show&&HM.SHOWS.find(x=>x.id===t.show);
 HM.trackImg=src=>'<img src="'+HM.esc(src)+'" alt="" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';
-HM.showImg=t=>{ const sh=HM.showOf(t); if(sh) return HM.coverSvg(sh)+HM.coverImg(sh)+HM.coverBand(sh,12); return t&&t.img?HM.trackImg(t.img):''; };
+HM.showImg=t=>{ const sh=HM.showOf(t); if(sh&&!t.img) return HM.coverSvg(sh)+HM.coverImg(sh)+HM.coverBand(sh,12); return t&&t.img?HM.trackImg(t.img):''; };
 HM.lists={}; HM.L=(k,ids)=>{HM.lists[k]=ids;return k;};
 const dur=t=>t.kind==='lofi'?'Live':HM.fmt(t.secs);
 HM.trackRow=(id,key,i,o)=>{
