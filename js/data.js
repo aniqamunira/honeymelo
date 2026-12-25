@@ -21,7 +21,15 @@ HM.NASHEEDS = [
  ['Ya Nabi Salam Alayka',4,['grateful','joyful']],
  ['Asma ul Husna',6,['calm','sleep','hopeful']],
  ['Salawat on the Prophet',3,['calm','repentant','grateful']],
- ['A morning nasheed',3,['joyful','family','commute']]
+ ['A morning nasheed',3,['joyful','family','commute']],
+ ['Serenity of the Soul',2,['calm','sleep','grateful','hopeful'],'serenity-of-the-soul'],
+ ['Tasbih of Peace',2,['calm','sleep','grateful','repentant'],'tasbih-of-peace'],
+ ['Serene Remembrance',2,['calm','sleep','hopeful','worried'],'serene-remembrance'],
+ ['Subhan Allah',2,['calm','grateful','hopeful','joyful'],'subhan-allah'],
+ ['Weightless I',2,['calm','focus','sleep'],'weightless-1'],
+ ['Weightless II',2,['calm','focus','sleep'],'weightless-2'],
+ ['Weightless III',2,['calm','focus','hopeful'],'weightless-3'],
+ ['Weightless IV',2,['calm','focus','hopeful'],'weightless-4']
 ];
 
 HM.LOFI = [
@@ -64,7 +72,8 @@ HM.SHOWS.forEach(sh=>{
     ORDER.talk.push(id);
   });
 });
-HM.NASHEEDS.forEach((n,i)=>{const id='n:'+i;T[id]={id,title:n[0],sub:'Nasheed \u00b7 Vocals only',kind:'nasheed',secs:n[1]*60,tier:5,tags:n[2]};ORDER.nasheed.push(id);});
+HM.NASHEEDS.forEach((n,i)=>{const id='n:'+i;T[id]={id,title:n[0],sub:n[3]?'Nasheed':'Nasheed \u00b7 Vocals only',kind:'nasheed',secs:n[1]*60,tier:5,tags:n[2]};if(n[3]){T[id].img='img/art/'+n[3]+'.jpg';T[id].secs=120;}ORDER.nasheed.push(id);});
+ORDER.nasheed=ORDER.nasheed.filter(id=>T[id].img).concat(ORDER.nasheed.filter(id=>!T[id].img));
 HM.LOFI.forEach((l,i)=>{const id='l:'+i;T[id]={id,title:l.title,sub:'Halal lofi \u00b7 '+l.sub,kind:'lofi',secs:3600,tier:3,tags:l.tags,preset:l.preset,live:true};ORDER.lofi.push(id);});
 
 HM.quranLoaded = false;

@@ -92,14 +92,14 @@ S.collection=p=>{
   const c=HM.collections.find(x=>x.id===p.id), user=st().colls.find(x=>x.id===p.id);
   if(user) return collectionView(user.t,user.ids,'uc:'+user.id,'Your collection',true,user.id);
   if(!c) return collectionView('Collection',[],'none','');
-  return collectionView(c.t,HM.collIds(c),'c:'+c.id,'Curated on Honeymelo',false,null,c.tier);
+  return collectionView(c.t,HM.collIds(c),'c:'+c.id,c.album?'Sample album':'Curated on Honeymelo',false,null,c.tier,c.cover);
 };
-function collectionView(title,ids,key,by,mine,cid,tier){
+function collectionView(title,ids,key,by,mine,cid,tier,cover){
   const tot=ids.reduce((a,id)=>a+(T[id]&&T[id].kind!=='lofi'?T[id].secs:0),0);
   const ti=[1,2,3,5]; if(tier){ ti[0]=tier; }
   const tr=ids.slice(0,4).map(id=>(T[id]||{}).tier||1); while(tr.length<4) tr.push(ti[tr.length]);
   return {html:'<div class="pg"><div style="display:flex;align-items:center;justify-content:space-between">'+U.back()+(mine?U.rb(ic('trash'),'data-a="delColl" data-id="'+cid+'" aria-label="Delete collection"'):U.rb(ic('dots'),'aria-label="More options" data-a="noop"'))+'</div>'+
-   '<div style="align-self:center;margin-top:8px;box-shadow:0 12px 28px rgba(0,0,0,.3);border-radius:15px">'+HM.mosaic(tr,196)+'</div>'+
+   '<div style="align-self:center;margin-top:8px;box-shadow:0 12px 28px rgba(0,0,0,.3);border-radius:15px">'+HM.mosaic(tr,196,ids.slice(0,4).map(id=>(T[id]||{}).img),cover)+'</div>'+
    '<h1 style="margin:20px 0 0 0;text-align:center;font-size:26px;line-height:32px;font-weight:700;letter-spacing:-.02em">'+esc(title)+'</h1><div style="margin-top:4px;text-align:center;font-size:14px;color:var(--muted)">'+esc(by)+' \u00b7 '+ids.length+' audios'+(tot?' \u00b7 '+HM.mins(tot):'')+'</div>'+
    '<div style="margin-top:18px;display:flex;align-items:center;gap:10px"><button data-a="playAll" data-k="'+HM.L(key,ids)+'" style="flex:1;height:52px;border-radius:15px;background:var(--acc);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600">'+ic('play').replace('class="i ','style="width:20px;height:20px" class="i ')+'Play all</button>'+
    U.rb(ic('shuffle'),'data-a="playAll" data-k="'+key+'" data-shuffle="1" aria-label="Shuffle"','width:52px;height:52px;border-radius:26px')+U.rb(ic('dl'),'data-a="dl" aria-label="Download"','width:52px;height:52px;border-radius:26px')+'</div>'+

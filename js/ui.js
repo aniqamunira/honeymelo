@@ -53,7 +53,8 @@ HM.pubOf=x=>{ if(!x.feed) return ''; const m={yaqeen:'Yaqeen Institute',dsis:'Th
 HM.coverBand=(x,fs)=>{ const l=HM.pubOf(x); return l?'<div style="position:absolute;left:0;right:0;bottom:0;height:'+Math.round(fs*2.3)+'px;background:#0a0a0a;border-top:2px solid var(--acc);display:flex;align-items:center;padding:0 '+Math.round(fs*1.1)+'px;font-size:'+fs+'px;font-weight:600;color:#fff;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+HM.esc(l)+'</div>':''; };
 HM.cover=(x,size,r)=>'<div class="cov" style="position:relative;width:'+size+'px;height:'+size+'px;border-radius:'+(r==null?15:r)+'px;overflow:hidden;flex:none;background:var(--t'+(x.tier||1)+'a);box-shadow:inset 0 0 0 1px var(--line)">'+HM.coverSvg(x)+HM.coverImg(x)+(size>=100?HM.coverBand(x,Math.max(10,Math.round(size*.075))):'')+'</div>';
 HM.showOf=t=>t&&t.show&&HM.SHOWS.find(x=>x.id===t.show);
-HM.showImg=t=>{ const sh=HM.showOf(t); return sh?HM.coverSvg(sh)+HM.coverImg(sh)+HM.coverBand(sh,12):''; };
+HM.trackImg=src=>'<img src="'+HM.esc(src)+'" alt="" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';
+HM.showImg=t=>{ const sh=HM.showOf(t); if(sh) return HM.coverSvg(sh)+HM.coverImg(sh)+HM.coverBand(sh,12); return t&&t.img?HM.trackImg(t.img):''; };
 HM.lists={}; HM.L=(k,ids)=>{HM.lists[k]=ids;return k;};
 const dur=t=>t.kind==='lofi'?'Live':HM.fmt(t.secs);
 HM.trackRow=(id,key,i,o)=>{
@@ -67,7 +68,11 @@ HM.trackRow=(id,key,i,o)=>{
 };
 HM.trackList=(ids,key)=>{ if(st().set.hideInstr) ids=ids.filter(id=>T[id]&&T[id].kind!=='lofi'); HM.L(key,ids); return '<div style="display:flex;flex-direction:column">'+ids.map((id,i)=>HM.trackRow(id,key,i)).join('')+'</div>'; };
 /* flat card tiles */
-HM.mosaic=(tiers,size)=>'<div style="width:'+size+'px;height:'+size+'px;border-radius:15px;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--surf2);flex:none">'+[0,1,2,3].map(i=>'<div style="background:var(--t'+tiers[i%tiers.length]+'a);box-shadow:inset 0 0 0 1px var(--line)"></div>').join('')+'</div>';
+HM.mosaic=(tiers,size,imgs,cover)=>{
+  const box='width:'+size+'px;height:'+size+'px;border-radius:15px;overflow:hidden;flex:none;position:relative;background:var(--surf2)';
+  if(cover) return '<div style="'+box+';box-shadow:inset 0 0 0 1px var(--line)">'+HM.trackImg(cover)+'</div>';
+  return '<div style="'+box+';display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px">'+[0,1,2,3].map(i=>'<div style="position:relative;background:var(--t'+tiers[i%tiers.length]+'a);box-shadow:inset 0 0 0 1px var(--line)">'+((imgs&&imgs[i])?HM.trackImg(imgs[i]):'')+'</div>').join('')+'</div>';
+};
 
 /* ---------- mini player ---------- */
 const CIRC=2*Math.PI*21;

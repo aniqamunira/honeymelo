@@ -8,17 +8,19 @@ const ALB=[
  {id:'al-praise',t:'Praise and joy',tier:5,ids:()=>['n:0','n:2','n:5'],s:'Nasheeds for happy moments'},
  {id:'al-hope',t:'Hope and trust',tier:2,ids:()=>['n:1','n:3','n:4'],s:'Nasheeds for when you need calm'},
  {id:'al-salawat',t:'Salawat and remembrance',tier:1,ids:()=>['n:4','n:3','n:2'],s:'Gentle, voice only'},
+ {id:'al-serenity',t:'Serenity',tier:1,ids:()=>['n:6','n:7','n:8','n:9'],cover:'img/art/serenity-of-the-soul.jpg',s:'Soft remembrance and tasbih'},
+ {id:'al-weightless',t:'Weightless',tier:4,ids:()=>['n:10','n:11','n:12','n:13'],cover:'img/art/weightless-1.jpg',s:'Light, slow and calming'},
  {id:'al-study',t:'Focus and study',tier:3,ids:()=>['l:0','l:1','l:3'],s:'Halal lofi for long sessions'},
  {id:'al-morning',t:'Gentle mornings',tier:4,ids:()=>['l:2','l:0'],s:'Warm and slow'},
  {id:'al-night',t:'Late night calm',tier:5,ids:()=>['l:1','l:3'],s:'Quiet and steady'}
 ];
-ALB.forEach(a=>{ if(!HM.collections.some(c=>c.id===a.id)) HM.collections.push({id:a.id,t:a.t,tier:a.tier,f:null,ids:a.ids,s:a.s,album:true}); });
+ALB.forEach(a=>{ if(!HM.collections.some(c=>c.id===a.id)) HM.collections.push({id:a.id,t:a.t,tier:a.tier,f:null,ids:a.ids,s:a.s,album:true,cover:a.cover}); });
 
 const CATS={
  podcasts:{t:'Podcasts',s:'Talks, stories and reminders',tier:2,
   groups:[['Reminders and faith',['omar','menk','yaqeen','belal','tim','friday']],['Heart and healing',['yasmin','dunia','dsis']],['Seerah and history',['yqseerah','seerah','history']],['Family and kids',['kids','calm']],['Daily practice',['adhkar','ramadan','habits']]],
   shows:['omar','dsis','yqseerah','menk','yasmin'],colls:['morning','ten','kids'],eps:t=>t.kind==='talk'},
- nasheeds:{t:'Nasheeds',s:'Vocals and more',tier:5,albums:['al-praise','al-hope','al-salawat'],colls:[],eps:t=>t.kind==='nasheed',epsT:'All nasheeds'},
+ nasheeds:{t:'Nasheeds',s:'Vocals and more',tier:5,albums:['al-serenity','al-weightless','al-praise','al-hope','al-salawat'],colls:[],eps:t=>t.kind==='nasheed',epsT:'All nasheeds'},
  lofi:{t:'Halal lofi',s:'Study and focus',tier:3,albums:['al-study','al-morning','al-night'],colls:['gentle'],eps:t=>t.kind==='lofi',epsT:'All tracks',note:'Generated live in your browser. No vocals, no drums.'},
  kids:{t:'Kids\u2019 stories',s:'Calm stories for little ones',tier:4,shows:['kids','calm'],colls:['kids','gentle'],eps:t=>t.show==='kids'},
  duas:{t:'Duas and adhkar',s:'Daily remembrance',tier:1,shows:['adhkar','calm'],colls:['morning','duas'],eps:t=>t.show==='adhkar'},
@@ -32,7 +34,7 @@ HM.CATS=CATS;
 
 const collById=id=>HM.collections.find(c=>c.id===id);
 const mcard=c=>{ const ids=HM.collIds(c), tiers=ids.slice(0,4).map(i=>(T[i]||{}).tier||c.tier); while(tiers.length<4) tiers.push(c.tier);
-  return '<button data-a="go" data-s="collection" data-id="'+c.id+'" style="flex:none;width:140px;text-align:left;color:var(--ink)">'+HM.mosaic(tiers,140)+'<div style="font-size:15px;font-weight:600;margin-top:8px;line-height:19px">'+esc(c.t)+'</div><div style="font-size:13px;color:var(--muted);margin-top:2px">'+(c.album?'Album':'Collection')+' \u00b7 '+ids.length+' audios</div></button>'; };
+  return '<button data-a="go" data-s="collection" data-id="'+c.id+'" style="flex:none;width:140px;text-align:left;color:var(--ink)">'+HM.mosaic(tiers,140,ids.slice(0,4).map(i=>(T[i]||{}).img),c.cover)+'<div style="font-size:15px;font-weight:600;margin-top:8px;line-height:19px">'+esc(c.t)+'</div><div style="font-size:13px;color:var(--muted);margin-top:2px">'+(c.album?'Album':'Collection')+' \u00b7 '+ids.length+' audios</div></button>'; };
 const ecard=(id,key,i)=>{ const t=T[id]; if(!t) return ''; const on=HM.player.track&&HM.player.track.id===id;
   return '<button data-a="playList" data-k="'+key+'" data-i="'+i+'" style="flex:none;width:140px;text-align:left;color:var(--ink);position:relative"><div style="position:relative">'+HM.art(t,140)+'<div style="position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:18px;background:var(--acc);color:var(--acc-ink);display:flex;align-items:center;justify-content:center">'+small('play',18)+'</div></div><div style="font-size:15px;font-weight:600;margin-top:8px;line-height:19px;color:'+(on?'var(--acc-txt)':'var(--ink)')+';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(t.title)+'</div><div style="font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(t.sub)+'</div></button>'; };
 const shelf=(title,cards,right)=>'<div style="margin-top:26px;display:flex;align-items:baseline;justify-content:space-between"><h2 class="h2b" style="margin:0">'+title+'</h2>'+(right||'')+'</div><div class="hs" style="margin-top:12px">'+cards+'</div>';
