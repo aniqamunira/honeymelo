@@ -16,7 +16,11 @@ const ALB=[
 ];
 ALB.forEach(a=>{ if(!HM.collections.some(c=>c.id===a.id)) HM.collections.push({id:a.id,t:a.t,tier:a.tier,f:null,ids:a.ids,s:a.s,album:true,cover:a.cover}); });
 
+/* story audiobooks */
+HM.collections.push({id:'books',t:'Story time',tier:4,f:null,ids:()=>['s:kids:0','s:kids:1'],s:'Narrated stories, start to finish',cover:'img/art/the-boy-who-dreamed-of-stars.jpg'});
+
 const CATS={
+ audiobooks:{t:'Audiobooks',s:'Narrated stories to listen to',tier:4,colls:['books'],more:['kids'],eps:t=>!!t.book,epsT:'Stories'},
  podcasts:{t:'Podcasts',s:'Talks, stories and reminders',tier:2,
   groups:[['Reminders and faith',['omar','menk','yaqeen','belal','tim','friday']],['Heart and healing',['yasmin','dunia','dsis']],['Seerah and history',['yqseerah','seerah','history']],['Family and kids',['kids','calm']],['Daily practice',['adhkar','ramadan','habits']]],
   shows:['omar','dsis','yqseerah','menk','yasmin'],colls:['morning','ten','kids'],eps:t=>t.kind==='talk'},

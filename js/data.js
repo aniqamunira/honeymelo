@@ -69,7 +69,7 @@ HM.SHOWS.forEach(sh=>{
   sh.eps.forEach((e,i)=>{
     const id='s:'+sh.id+':'+i;
     T[id]={id,title:e[0],sub:sh.title,kind:'talk',type:sh.type,show:sh.id,secs:e[1]*60,tier:sh.tier,tags:sh.tags,ep:i+1};
-    if(e[2]){ T[id].img='img/art/'+e[2]+'.jpg'; if(e[3]) T[id].secs=e[3]; }
+    if(e[2]){ T[id].img='img/art/'+e[2]+'.jpg'; T[id].book=true; if(e[3]) T[id].secs=e[3]; }
     ORDER.talk.push(id);
   });
 });
