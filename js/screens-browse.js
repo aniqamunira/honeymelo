@@ -17,7 +17,7 @@ const ALB=[
 ALB.forEach(a=>{ if(!HM.collections.some(c=>c.id===a.id)) HM.collections.push({id:a.id,t:a.t,tier:a.tier,f:null,ids:a.ids,s:a.s,album:true,cover:a.cover}); });
 
 /* story audiobooks */
-HM.collections.push({id:'books',t:'Story time',tier:4,f:null,ids:()=>['s:kids:0','s:kids:1'],s:'Narrated stories, start to finish',cover:'img/art/the-boy-who-dreamed-of-stars.jpg'});
+HM.collections.push({id:'books',t:'Story time',tier:4,f:null,ids:()=>['s:kids:0','s:kids:1','s:kids:2'],s:'Narrated stories, start to finish',cover:'img/art/the-boy-who-dreamed-of-stars.jpg'});
 
 const CATS={
  audiobooks:{t:'Audiobooks',s:'Narrated stories to listen to',tier:4,colls:['books'],more:['kids'],eps:t=>!!t.book,epsT:'Stories'},
