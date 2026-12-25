@@ -101,9 +101,9 @@ HM.loadQuran = async function(){
 HM.surah = n => HM.surahs[n-1];
 
 HM.collections = [
- {id:'morning',t:'Morning adhkar',tier:1,f:t=>t.show==='adhkar'||(t.kind==='lofi'&&t.preset===2)},
- {id:'gentle',t:'Gentle Quran start',tier:2,f:null,ids:()=>[1,93,94,108,112,113,114].map(n=>'q:'+n)},
- {id:'ten',t:'Ten minute reminders',tier:3,f:t=>t.kind==='talk'&&t.secs<=720},
+ {id:'morning',t:'Morning adhkar',tier:1,cover:'img/collections/morning.jpg',cpos:'50% 60%',f:t=>t.show==='adhkar'||(t.kind==='lofi'&&t.preset===2)},
+ {id:'gentle',t:'Gentle Quran start',tier:2,cover:'img/collections/gentle.jpg',cpos:'50% 26%',f:null,ids:()=>[1,93,94,108,112,113,114].map(n=>'q:'+n)},
+ {id:'ten',t:'Ten minute reminders',tier:3,cover:'img/collections/ten.jpg',cpos:'50% 68%',f:t=>t.kind==='talk'&&t.secs<=720},
  {id:'kids',t:"Kids' stories",tier:4,f:t=>t.show==='kids'},
  {id:'duas',t:'Duas and adhkar',tier:1,f:t=>t.show==='adhkar'},
  {id:'seerah',t:'Seerah',tier:2,f:t=>t.show==='seerah'},
