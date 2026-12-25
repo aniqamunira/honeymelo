@@ -6,14 +6,15 @@ const sh=(txt)=>txt;
 /* ---------- onboarding ---------- */
 S.splash=()=>{
   const q=HM.splashQ||(HM.splashQ=HM.QUOTES[Math.floor(Math.random()*HM.QUOTES.length)]);
-  return {nodock:true,nomini:true,full:true,html:'<div data-a="skipSplash" style="position:relative;width:100%;height:100%;overflow:hidden">'+
-   '<div style="position:absolute;left:50%;top:0;width:390px;height:400px;transform:translateX(-50%)">'+HM.SVG.load+'</div>'+
-   '<div style="position:absolute;left:0;right:0;top:410px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 26px">'+
+  const art=HM.SVG.load.replace('style="position:absolute;left:0;top:0"','style="position:absolute;inset:0;width:100%;height:100%"');
+  return {nodock:true,nomini:true,full:true,html:'<div data-a="skipSplash" style="position:relative;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between">'+
+   '<div style="position:relative;flex:1 1 0;min-height:170px;max-height:400px;width:390px;max-width:100%;align-self:center">'+art+'</div>'+
+   '<div style="flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 26px 0">'+
    '<div style="height:30px;padding:0 14px;border-radius:12px;background:var(--acc);color:var(--acc-ink);display:flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;transform:rotate(-3deg);margin-bottom:16px">'+esc(q.label)+'</div>'+
    (q.lead?'<div style="font-size:13px;line-height:19px;color:var(--muted);margin-bottom:8px">'+esc(q.lead)+'</div>':'')+
    '<div style="font-family:\'Space Grotesk\',Inter,sans-serif;font-size:'+Math.min(q.fs||15,q.label==='QUR\'AN'?15:22)+'px;line-height:'+(q.label==='QUR\'AN'?23:Math.min(q.lh||30,30))+'px;font-weight:500;letter-spacing:-.005em;color:#fff">'+esc(q.quote)+'</div>'+
-   '<div style="margin-top:16px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--acc-txt)">'+esc(q.src)+'</div></div>'+
-   '<div style="position:absolute;left:0;right:0;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:6px">'+HM.SVG.loadLogo+'<div style="font-size:15px;font-weight:700;letter-spacing:-.01em;font-family:\'Space Grotesk\',Inter,sans-serif">Honey<span style="color:var(--acc-txt)">melo</span></div></div></div>'};
+   '<div style="margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--acc-txt)">'+esc(q.src)+'</div></div>'+
+   '<div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 0 40px">'+HM.SVG.loadLogo+'<div style="font-size:15px;font-weight:700;letter-spacing:-.01em;font-family:\'Space Grotesk\',Inter,sans-serif">Honey<span style="color:var(--acc-txt)">melo</span></div></div></div>'};
 };
 const pill=(txt,pos,style)=>'<div style="position:absolute;height:32px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:13px;font-weight:800;letter-spacing:.06em;'+pos+style+'">'+txt+'</div>';
 S.welcome=()=>({nodock:true,nomini:true,full:true,html:'<div style="position:relative;width:100%;height:100%;overflow:hidden">'+
