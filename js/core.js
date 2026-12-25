@@ -9,13 +9,13 @@ const DEF = ()=>({
   theme:{t:0, fx:'comb', pickedAuto:false},
   set:{ayNum:true,hl:true,showTr:true,gapless:true,autoplay:true,fb:true,mono:false,bigvid:false,pip:false,norm:true,datasaver:false,private:false,hideInstr:false,transcripts:true,lang:'English',notif:true,notifNew:true,notifFriends:true},
   saved:[], colls:[], follows:[], recent:[], progress:{},
-  friends:{list:[{u:'hannah.honeybun',n:'Hannah'},{u:'nabilah.nectar',n:'Nabilah'},{u:'yusuf.snackattack',n:'Yusuf'},{u:'zubayr.zoomies',n:'Zubayr'},{u:'humayra.hummus',n:'Humayra'},{u:'ikhlas.is.typing',n:'Ikhlas'},{u:'jafar.notthevillain',n:'Jafar'},{u:'bushra.buzz',n:'Bushra'},{u:'hacer.teatime',n:'Hacer'},{u:'nafisa.noodles',n:'Nafisa'},{u:'nimra.naps',n:'Nimra'}],reqs:[{u:'ibrahim.h',n:'Ibrahim'}],shared:[]},
+  friends:{list:[{u:'hannah.honeybun',n:'Hannah'},{u:'nabilah.nectar',n:'Nabilah'},{u:'yusuf.snackattack',n:'Yusuf'},{u:'zubayr.zoomies',n:'Zubayr'},{u:'humayra.hummus',n:'Humayra'},{u:'ikhlas.is.typing',n:'Ikhlas'},{u:'jafar.notthevillain',n:'Jafar'},{u:'hacer.teatime',n:'Hacer'},{u:'nafisa.noodles',n:'Nafisa'},{u:'nimra.naps',n:'Nimra'}],reqs:[{u:'bushra.buzz',n:'Bushra'}],shared:[]},
   quran:{reciter:0,view:'ayahs',size:1,last:{surah:1,ayah:0},marks:[]},
   stats:{total:0,byDay:{}}, mood:null
 });
 let mem=null;
 function load(){
-  try{ const r=localStorage.getItem(KEY); if(r){ const o=JSON.parse(r), d=DEF(); deep(d,o); { const fl=d.friends&&d.friends.list; if(fl&&fl.length===2&&fl[0].u==='yusuf.reads'&&fl[1].u==='maryam_k') d.friends.list=DEF().friends.list; } if(d.theme.t==='auto'&&!d.theme.pickedAuto) d.theme.t=0; return d; } }catch(e){}
+  try{ const r=localStorage.getItem(KEY); if(r){ const o=JSON.parse(r), d=DEF(); deep(d,o); { const fl=d.friends&&d.friends.list; if(fl&&fl.length===2&&fl[0].u==='yusuf.reads'&&fl[1].u==='maryam_k') d.friends.list=DEF().friends.list; } { const f=d.friends, rq=f&&f.reqs; if(rq&&rq.length===1&&rq[0].u==='ibrahim.h'){ f.reqs=[{u:'bushra.buzz',n:'Bushra'}]; f.list=(f.list||[]).filter(x=>x.u!=='bushra.buzz'); } } if(d.theme.t==='auto'&&!d.theme.pickedAuto) d.theme.t=0; return d; } }catch(e){}
   return mem?deep(DEF(),mem):DEF();
 }
 function deep(d,o){ for(const k in o){ if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])) deep(d[k],o[k]); else d[k]=o[k]; } return d; }
