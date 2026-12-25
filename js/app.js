@@ -122,7 +122,8 @@ const A=HM.act={
   prevAyah(){ const t=P.track; if(!t||t.kind!=='quran') return; const s=HM.surah(t.surah), ay=P.ayah, back=P.pos-s.cum[ay]>2?ay:ay-1; P.holdAyah=null; P.seek(s.cum[Math.max(0,back)]); },
   nextAyah(){ const t=P.track; if(!t||t.kind!=='quran') return; const s=HM.surah(t.surah), ay=P.ayah; P.holdAyah=null; if(ay+1<s.v.length) P.seek(s.cum[ay+1]); else P.next(false); },
   repeatSurah(){ P.repeat=P.repeat==='one'?'off':'one'; toast(P.repeat==='one'?'Repeating this surah':'Repeat off'); P.emit('state'); },
-  transcript(){ toast('Transcripts are not available for this audio yet'); },
+  transcript(){ const t=P.track; if(!t) return; if(st().set.transcripts===false){ toast('Transcripts are off in Content and display'); return; } const x=HM.TRANSCRIPTS&&HM.TRANSCRIPTS[t.title]; if(!x){ toast('No transcript for this audio yet'); return; }
+    HM.ui.sheet('<div style="display:flex;gap:14px;align-items:center;margin-bottom:6px">'+HM.art(t,56,14)+'<div style="min-width:0"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--acc-txt)">TRANSCRIPT</div><div style="font-size:18px;font-weight:700;line-height:23px">'+HM.esc(t.title)+'</div></div></div><div style="margin-top:14px;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:27px;color:var(--ink)">'+x.map(p=>'<p style="margin:0">'+HM.esc(p)+'</p>').join('')+'</div>'); },
   toggle(){ if(!P.track) return; P.toggle(); },
   skip(el){ P.skip(+el.dataset.d); },
   next(){ P.next(false); },
